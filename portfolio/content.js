@@ -451,7 +451,7 @@ window.PORTFOLIO = {
           "allergens": "Soy, Gluten, Sulfites",
           "map": "Soy sauce &amp; oyster sauce --&gt; Meat --&gt; Salt &amp; peppers ",
           "video": {
-            "src": "media/copy_98F27206-E1DC-47F8-9800-F2C0CD2D5C1C.mp4",
+            "src": "https://youtu.be/JvUYyKtDZRM?si=v9c4fOAeZb4d3mSw",
             "caption": ""
           },
           "variations": [
@@ -766,7 +766,7 @@ window.PORTFOLIO = {
           "allergens": "Soy, Peanut, Sulfites, Wheat, Sesame",
           "map": "Peanut sauce --&gt; Vegetables --&gt; Doubanjiang --&gt; Soy sauce ",
           "video": {
-            "src": "media/EA0C9B6B-8AA2-4B6B-8E78-1CE078081758.mp4",
+            "src": "https://youtu.be/sd06KGZxL28",
             "caption": ""
           },
           "variations": [
