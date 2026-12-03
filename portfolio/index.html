@@ -1,429 +1,2084 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Culinary Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: a teaching kitchen — the cook's own words lead, the design stays quiet around them
-   IDEA: a recipe binder with coloured tab dividers, one per element, that the cook can repaint
-   PICTURE: hero dish photos and step-by-step slides; a drawn crystal, drop, lemon or flame holds each place until then
-   COLOUR and TYPE: white paper, flat sea-salt blue, butter, lemon and ember fields (all swappable); Young Serif + Figtree by default
-   LAYOUT: unit quote hero → recipe post in the chef's order (credibility, hook, hero, why, key ingredients, steps, card, variations, extras, close) → classwork → reflection */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#141311);--ink:light-dark(#1c1a17,#f1eee8);--fh:"Young Serif",Georgia,serif;--fb:Figtree,system-ui,sans-serif;
-  --salt:#245a8b;--salt-on:#fff;--fat:#e6a812;--fat-on:#1c1a17;--acid:#b9c722;--acid-on:#1c1a17;--heat:#d03e1c;--heat-on:#fff;--r:8px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:96px}
-body,.bg-dark,.video,.rcard{--soft:color-mix(in srgb,var(--ink) 6%,var(--bg));--line:color-mix(in srgb,var(--ink) 14%,var(--bg));--mut:color-mix(in srgb,var(--ink) 64%,var(--bg))}
-body{--c:var(--ink);--on:var(--bg);--t:var(--soft);margin:0;background-color:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip}
-body.editing{padding-bottom:130px}
-.el-salt{--c:var(--salt);--on:var(--salt-on);--t:color-mix(in srgb,var(--salt) 14%,var(--bg))}
-.el-fat{--c:var(--fat);--on:var(--fat-on);--t:color-mix(in srgb,var(--fat) 16%,var(--bg))}
-.el-acid{--c:var(--acid);--on:var(--acid-on);--t:color-mix(in srgb,var(--acid) 16%,var(--bg))}
-.el-heat{--c:var(--heat);--on:var(--heat-on);--t:color-mix(in srgb,var(--heat) 13%,var(--bg))}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,.serif{font-family:var(--fh);font-weight:400}
-h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05;margin:0 0 18px;text-wrap:balance}
-h2{font-size:30px;line-height:1.15;margin:0 0 16px;text-wrap:balance}
-h3{font-size:17px;font-weight:700;margin:0 0 6px;display:flex;align-items:center;gap:8px}
-h4{font-size:15px;font-weight:700;margin:0 0 8px}
-h3 svg,h2 svg{width:22px;height:22px;flex:none}
-p{margin:0 0 12px}
-.mut,.rule{color:var(--mut);font-size:14px}
-.rule{margin-top:-8px;margin-bottom:18px}
-button,.btn{font:600 14px/1 var(--fb);min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-button:disabled{opacity:.35;cursor:default}
-:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-input[type=text],select{font:16px var(--fb);min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 200px}
-select{flex:0 1 auto}
-input[type=color]{width:48px;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:2px;cursor:pointer}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* page backgrounds the cook can choose */
-body[data-pattern=dots]{background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1.2px,transparent 1.7px);background-size:18px 18px}
-body[data-pattern=grid]{background-image:linear-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px);background-size:28px 28px}
-body[data-pattern=stripes]{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 5%,transparent) 0 14px,transparent 14px 28px)}
-body[data-pattern=paper]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-body[data-pattern=image]{background-image:var(--pageimg);background-size:cover;background-position:center;background-attachment:fixed}
-body[data-pattern=image] .pl{background:color-mix(in srgb,var(--bg) 87%,transparent)}
-
-/* header + tabs */
-.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px max(5vw,16px)}
-.brand{font-family:var(--fh);font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
-.tabs{display:flex;flex-wrap:wrap;gap:2px}
-.tabs a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-.tabs a:hover{background:var(--soft)}
-.tabs a[aria-current=page]{background:var(--c);color:var(--on)}
-.tabs .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.tabs a[aria-current=page] .dot{background:var(--on)}
-
-/* editable fields */
-.f{white-space:pre-wrap;overflow-wrap:anywhere}
-.f:empty::before{content:attr(data-ph);opacity:.55;font-style:italic;font-family:var(--fb)}
-.f:empty{outline:1px dashed color-mix(in srgb,currentColor 35%,transparent);outline-offset:4px;border-radius:3px}
-.editing .f{outline:1px dashed color-mix(in srgb,currentColor 35%,transparent);outline-offset:4px;border-radius:3px;min-height:1.5em;cursor:text}
-.editing .f:focus{outline:2px solid currentColor}
-span.f{display:block}
-cite.f{display:block;font-style:normal}
-
-/* media frames */
-.pic{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--t);display:grid;place-items:center}
-.pic>img,.pic>video,.pic>iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.pic>video,.pic.isvid{background:#000}.pic>video{object-fit:contain}
-.pic .art{width:min(46%,240px)}.pic .art.big{width:min(58%,300px)}
-.pic .phl{color:var(--mut);font-style:italic;padding:12px;text-align:center}
-.pic.portrait{aspect-ratio:4/5}.pic.wide{aspect-ratio:16/9}.pic.vbox{aspect-ratio:16/9;background:#232120}.pic.vbox .art{width:min(20%,130px)}
-.pic.free{aspect-ratio:auto;min-height:180px;display:block}.pic.free>img,.pic.free>video{position:static;height:auto;display:block}
-.pic.round{border-radius:50%;aspect-ratio:1}
-body[data-photo=square]{--r:0px}
-body[data-photo=polaroid] .pic:not(.round):not(.vbox){background:#fff;padding:10px 10px 38px;border-radius:2px;box-shadow:0 6px 22px rgba(0,0,0,.16);transform:rotate(-1.2deg);overflow:visible}
-body[data-photo=polaroid] .pic:not(.round):not(.vbox):not(.free)>:is(img,video,iframe){inset:10px 10px 38px;width:calc(100% - 20px);height:calc(100% - 48px)}
-.sticker{position:absolute;width:clamp(84px,13vw,150px);right:-14px;top:-20px;transform:rotate(8deg);z-index:3;pointer-events:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
-.mctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;color:var(--ink)}
-.mctl .btn input{display:none}
-.caption{margin-top:12px;color:var(--mut);font-size:15px}
-
-/* unit hero */
-.hero{background:var(--c);color:var(--on)}
-.hero.has-img{background:linear-gradient(color-mix(in srgb,var(--c) 72%,transparent),color-mix(in srgb,var(--c) 72%,transparent)),var(--himg) center/cover}
-.hero>.wrap:first-child{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:clamp(320px,46vh,480px)}
-.kicker{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin-bottom:12px}
-.kicker svg{width:26px;height:26px}
-.lede{font-size:19px;line-height:1.5;max-width:44ch}
-.meta{font-size:15px;opacity:.8}
-blockquote{margin:6px 0 18px;padding:0}
-.q{font-family:var(--fh);font-size:30px;line-height:1.3;margin:0 0 8px;max-width:30ch}
-blockquote cite{font-size:15px;font-weight:600;opacity:.85}
-.uart{position:relative;display:grid;place-items:center}
-.uart .art{width:min(100%,280px);aspect-ratio:1;background:var(--t);border-radius:50%;padding:12%}
-.hero-extras{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--on) 30%,transparent)}
-.hero-extras>div{flex:1 1 300px}.hero-extras span{font-size:14px;font-weight:600}
-
-/* recipe switcher */
-.rswitch{padding-block:18px;border-bottom:1px solid var(--line)}
-.rswitch .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-.pills a[aria-current=page]{background:var(--c);color:var(--on);border-color:var(--c)}
-
-/* recipe post */
-.rtitle{font-size:clamp(32px,4.6vw,48px);line-height:1.08}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px;margin-top:28px}
-.hero-photo{max-width:1100px}
-.prose{max-width:72ch}
-.tint{background:var(--t)}
-table{width:100%;border-collapse:collapse;font-size:16px}
-th{text-align:start;font-size:14px;color:var(--mut);font-weight:600;padding:8px 12px 8px 0;border-bottom:2px solid var(--line)}
-td{padding:12px 12px 12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);vertical-align:top}
-td:first-child{font-weight:700}
-.add{width:100%;justify-content:center;border-style:dashed;margin-top:14px}
-.ghost{background:transparent;margin-bottom:14px}
-.rc{display:flex;gap:4px;align-self:start;flex:none}
-.rc button{min-height:40px;width:40px;padding:0;justify-content:center;font-size:16px}
-.tog{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
-.tog input{width:20px;height:20px;accent-color:var(--c)}
-.cues .badge{align-self:center}
-.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;background:var(--c);color:var(--on);font-size:13px;font-weight:700;margin-left:6px}
-
-/* slideshow */
-.ss-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r)}
-.ss-track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:center;padding:6px 4px}
-.count{font-weight:700;font-size:14px;color:var(--mut);display:flex;align-items:center;flex-wrap:wrap;gap:4px}
-.slt{font-size:19px;line-height:1.5}
-.ss-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
-.ss-nav button{width:48px;justify-content:center;font-size:19px;border-radius:50%}
-.ss-pos{font-weight:700;font-size:14px;min-width:4em;text-align:center}
-.editing .ss-track{flex-direction:column;overflow:visible;gap:20px}
-.editing .slide{flex:none;padding:16px;border:1px dashed var(--line);border-radius:10px}
-.cues{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.cue{background:var(--soft);border-radius:8px;padding:7px 12px;max-width:100%}
-.cue.temp{background:var(--t);border:1px solid var(--c)}
-.cl{display:block;font-size:14px;color:var(--mut);font-weight:600}
-.cue .f{font-size:15px;font-weight:600}
-
-/* points */
-.points ul,.ing ul,.steps ol{list-style:none;margin:0;padding:0}
-.points ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
-.points li{background:var(--soft);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column}
-.points h3 .f{flex:1}
-.points li .rc{margin-top:12px;align-self:flex-end}
-
-/* recipe card */
-.rcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.07);padding:clamp(20px,4vw,48px);max-width:1120px;margin:0 auto}
-.rc-head h3{font-family:var(--fh);font-weight:400;font-size:30px;line-height:1.15;display:block;margin-bottom:8px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:14px;margin:22px 0 28px;padding:16px 0;border-block:1px solid var(--line)}
-.stat .mut{display:block}
-.stat .f{font-weight:700;font-size:17px}
-.rc-body{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px)}
-.ing li{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.ing li .f{flex:1}
-.ing li.grp{border-bottom:0;padding-top:18px;font-weight:700;color:var(--c)}
-.el-fat .ing li.grp,.el-acid .ing li.grp{color:var(--ink)}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.num{width:40px;height:40px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;font-family:var(--fh);font-size:19px}
-.act{margin:6px 0 4px}
-.rc-foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px 32px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
-.allergen{border:2px solid var(--ink);border-radius:8px;padding:14px 16px}
-.vgrid,.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.vcard{background:var(--soft);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column}
-.vcard .rc{margin-top:10px;align-self:flex-end}
-
-/* video */
-.vid{max-width:980px;margin:0 auto}
-.cap{margin-top:12px;opacity:.85}
-
-/* closing */
-.closing{text-align:center}
-.closing .f{font-family:var(--fh);font-size:30px;line-height:1.3;max-width:32ch;margin:0 auto;text-wrap:balance}
-
-/* about */
-.agrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
-.pwrap{position:relative}
-.qband{text-align:center}
-.qband blockquote{max-width:34ch;margin:0 auto}.qband .q{margin-inline:auto}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.card{background:var(--c);color:var(--on);text-decoration:none;padding:28px max(2vw,20px) 32px;display:flex;flex-direction:column;gap:6px;min-height:290px}
-.card .disc{width:112px;height:112px;border-radius:50%;background:var(--t);display:grid;place-items:center;margin-bottom:14px}
-.card .disc svg{width:72px}
-.card .name{font-family:var(--fh);font-size:30px;line-height:1.1}
-.card .t{font-size:15px;opacity:.9}
-.card .go{margin-top:auto;font-weight:600;font-size:15px}
-.card:hover .go{text-decoration:underline}
-.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}
-.story .wide{grid-column:1/-1;max-width:72ch}
-
-/* academic + career */
-.sec-head{display:flex;gap:12px;align-items:start;justify-content:space-between}
-.sec-head h2{flex:1}
-.entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:8px}
-.entry{background:var(--soft);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.entry .pic{border-radius:0;aspect-ratio:16/10}
-body[data-photo=polaroid] .entry .pic{transform:none;box-shadow:none}
-.entry .body{padding:16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.entry .body input{flex:none;width:100%}
-.elink{font-weight:700;color:var(--ink);margin-top:auto}
-.sec+.sec{border-top:1px solid var(--line)}
-
-/* menu */
-.mhead{text-align:center}
-.mhead .lede{margin-inline:auto}
-.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
-.mcol h2{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--c)}
-.dish{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;padding:14px 0;color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line)}
-.dish h3{font-family:var(--fh);font-weight:400;font-size:19px;margin:0 0 4px}
-.dish p{font-size:15px;color:var(--mut);margin:0}
-.dish .art{width:70%}
-.dish:hover h3{text-decoration:underline}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
-.gallery figure{margin:0}.gallery figcaption{font-size:14px;color:var(--mut);margin-top:8px}
-
-/* custom sections */
-.bg-soft{background:var(--soft)}
-.bg-dark{background:#161513;color:#f1eee8;--ink:#f1eee8;--bg:#161513}
-.bg-ink{background:var(--ink);color:var(--bg)}
-.bg-ink .blk-tools{background:var(--bg);color:var(--ink)}
-.bg-el{background:var(--c);color:var(--on)}
-.bg-color{background:var(--bc);color:var(--bon)}
-.bg-img{background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),var(--bimg) center/cover;color:#fff}
-.blk-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;margin-bottom:20px;border-radius:10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:14px}
-.blk-tools label{display:inline-flex;align-items:center;gap:6px}
-.blk-tools .mctl{margin:0;flex:1 1 100%}
-.blk-tools .rc{margin-left:auto}
-.pt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.pt.flip>:first-child{order:2}
-.bq{text-align:center}.bq .q{margin-inline:auto;font-size:clamp(28px,3.4vw,38px)}
-.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.ba figure,figure{margin:0}.ba figcaption{font-weight:700;margin-top:8px}
-.img-small{max-width:320px;margin:0 auto}.img-medium{max-width:680px;margin:0 auto}
-figure figcaption.f{margin-top:8px;font-size:15px}
-.adder .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px;border:2px dashed var(--line);border-radius:12px}
-
-/* footer, edit bar, drawer, modal */
-.foot{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;background:var(--bg)}
-.bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;background:#1c1a17;color:#f1eee8;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);width:max-content;max-width:calc(100% - 24px)}
-.bar .st{font-size:14px;padding:0 8px;flex:1 1 160px}
-.bar button{background:#2c2a26;color:#f1eee8;border-color:#3d3a35}
-.bar .pri{background:#f1eee8;color:#1c1a17}
-.bar b{background:#d03e1c;color:#fff;border-radius:999px;padding:2px 7px;font-size:13px}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:60;background:var(--bg);color:var(--ink);border-left:1px solid var(--line);box-shadow:-8px 0 28px rgba(0,0,0,.12);overflow-y:auto;padding:22px 22px 140px;transform:translateX(105%);transition:transform .25s ease}
-.drawer.open{transform:none}
-.drawer header{display:flex;justify-content:space-between;align-items:start;gap:12px}
-.drawer h2{margin:0}
-.drawer h3{margin:22px 0 8px;font-size:15px;color:var(--mut)}
-.drawer ul{list-style:none;margin:0;padding:0}
-.drawer li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
-.drawer li small{display:block;color:var(--mut);font-size:14px;margin-top:3px}
-.drawer li input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--c)}
-.ico{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
-.ico.ok{background:#2f7d4f;color:#fff}.ico.warn{background:#d03e1c;color:#fff}.ico.todo{border:2px solid var(--line)}
-.swatches,.chips,.fonts{display:flex;flex-wrap:wrap;gap:8px}
-.sw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600}
-.chip{border-radius:999px}
-.chip.on,.fontchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.fontchip{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;min-height:56px;flex:1 1 150px}
-.fontchip span{font-size:19px;font-weight:400}.fontchip small{font-size:13px;opacity:.75;font-weight:400}
-.draftnote{width:max-content;position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:50;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 8px 8px 16px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:14px;max-width:calc(100% - 24px)}
-.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
-.sheet{background:var(--bg);color:var(--ink);border-radius:12px;padding:24px;width:min(680px,100%);max-height:calc(100vh - 32px);overflow:auto}
-.sheet textarea{width:100%;height:300px;font:13px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--soft);color:var(--ink);resize:vertical}
-.sheet .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
-.sheet .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
-/* rich text sizes */
-.para{margin:0 0 12px}.para:last-child{margin-bottom:0}
-.t-xs{font-size:.75em}.t-sm{font-size:.86em}.t-md{font-size:1.1em}.t-lg{font-size:1.3em;line-height:1.3}.t-xl{font-size:1.65em;line-height:1.2}
-.f a,.para a,.dd a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.dd{font-size:15px;color:var(--mut)}
-
-/* section editing: insert, hide, drag */
-.ins{display:flex;justify-content:center;padding:6px max(5vw,16px);position:relative;z-index:2}
-.ins-btn{min-height:32px;padding:0 14px;border-style:dashed;font-size:13px;opacity:.55;background:var(--bg)}
-.ins-btn:hover,.ins-btn:focus-visible{opacity:1}
-.ins-menu{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:12px;border:2px dashed var(--line);border-radius:12px;background:var(--bg);max-width:1240px}
-.ins-menu span{font-weight:700;font-size:14px}
-.hiddenbar{padding:6px max(5vw,16px)}
-.hiddenbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border:1px dashed var(--line);border-radius:10px;color:var(--mut);font-size:14px;background:var(--bg)}
-.rawtools{padding-block:10px 0}
-.drag{cursor:grab;font-size:20px;line-height:1;padding:6px 4px;user-select:none}
-.dragging{opacity:.45}
-.drop-before{box-shadow:inset 0 4px 0 #2f7dd1}.drop-after{box-shadow:inset 0 -4px 0 #2f7dd1}
-
-/* columns, photo sizes, embeds */
-.cols{display:grid;gap:clamp(20px,3vw,40px)}
-.cols.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.col .pic{margin-bottom:14px}
-.pt.pt-third{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.pt.pt-twothirds{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.emb{position:relative;border-radius:var(--r);overflow:hidden;background:var(--soft);max-width:1100px;margin:0 auto}
-.emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.emb-wide{aspect-ratio:16/9}.emb-square{aspect-ratio:1;max-width:720px}.emb-tall{aspect-ratio:8.5/11;max-width:820px;max-height:90vh}
-.emb-empty{display:grid;place-items:center}
-.emb-link{text-align:center;margin-top:12px;font-weight:600}.emb-link a{color:inherit}
-
-/* format toolbar */
-.fmt{position:fixed;z-index:75;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px;background:#1c1a17;color:#f1eee8;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 16px);font-family:Figtree,system-ui,sans-serif}
-.fmt[hidden],.fmt-link[hidden]{display:none}
-.fmt button{min-height:36px;min-width:36px;padding:0 8px;justify-content:center;background:#2c2a26;color:#f1eee8;border-color:#3d3a35;font-size:15px}
-.fmt .sep{width:1px;height:24px;background:#3d3a35;margin:0 2px}
-.fmt .sw-b{min-width:26px;width:26px;min-height:26px;height:26px;padding:0;border-radius:50%;background:var(--s);border:2px solid #f1eee8}
-.fmt .sw-pick input{width:30px;height:30px;padding:0;border:0;background:none}
-.fmt-link{display:flex;gap:4px}.fmt-link input{min-height:36px;width:200px;flex:none}
-.combo{flex-direction:column;align-items:flex-start;gap:4px;width:100%;height:auto;padding:14px;text-align:start;line-height:1.35;margin-top:10px}
-.combo b{font-size:16px}.combo small{font-weight:400;font-size:13px;opacity:.8}
-.combo.on{outline:2px solid var(--ink);outline-offset:1px}
-
-/* look picker */
-.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.lookchip{flex-direction:column;align-items:flex-start;gap:4px;padding:12px;min-height:0;height:auto;text-align:start;line-height:1.3}
-.lookchip.on{outline:2px solid var(--ink);outline-offset:1px}
-.lookchip>span:nth-child(2){font-size:19px;font-weight:400}
-.lookchip small{font-weight:400;font-size:13px;opacity:.75}
-.lk-sw{display:flex;gap:3px}.lk-sw i{width:18px;height:18px;border-radius:50%}
-
-/* LOOK · Brigade — chef's whites and order tickets */
-body[data-look=brigade]{--r:0px}
-body[data-look=brigade] h1{font-size:clamp(52px,8.5vw,112px);line-height:.95;letter-spacing:.005em}
-body[data-look=brigade] h2{font-size:36px;line-height:1.05;letter-spacing:.01em}
-body[data-look=brigade] .rtitle{font-size:clamp(40px,6vw,72px);line-height:1}
-body[data-look=brigade] .q{font-family:var(--fb);font-weight:500;font-size:26px}
-body[data-look=brigade] .hero:not(.has-img){background:var(--bg);color:var(--ink);border-top:14px solid var(--c);border-bottom:2px solid var(--ink)}
-body[data-look=brigade] .hero:not(.has-img) h1{color:var(--c)}
-body[data-look=brigade] .hero-extras{border-color:var(--line)}
-body[data-look=brigade] .uart .art{border-radius:0;outline:2px solid var(--ink);outline-offset:-2px}
-body[data-look=brigade] :is(.tabs a,.pills a,button,.btn,.badge,.cue,input[type=text],select){border-radius:2px}
-body[data-look=brigade] :is(.rcard,.points li,.vcard,.entry,.allergen){border:2px solid var(--ink);border-radius:0;box-shadow:none}
-body[data-look=brigade] .rcard{border-top-style:dashed}
-body[data-look=brigade] .rc-head h3{font-size:40px;line-height:1}
-body[data-look=brigade] .num{border-radius:0;background:var(--ink);color:var(--bg);font-family:var(--fb);font-weight:700;font-size:17px}
-body[data-look=brigade] .closing.bg-el{background:var(--ink);color:var(--bg)}
-body[data-look=brigade] .closing .f{font-size:clamp(34px,4.4vw,52px);line-height:1.05}
-body[data-look=brigade] .card .name{font-size:48px}
-body[data-look=brigade] .card .disc{border-radius:0}
-body[data-look=brigade] .dish h3{font-size:24px}
-body[data-look=brigade] .mhead{border-bottom:14px solid var(--heat)}
-
-/* LOOK · Supper club — an evening menu */
-body[data-look=supper] h1{font-style:italic;font-size:clamp(46px,6.6vw,84px);line-height:1}
-body[data-look=supper] h2{font-size:38px}
-body[data-look=supper] .hero:not(.has-img){background:color-mix(in srgb,var(--c) 16%,var(--bg));color:var(--ink)}
-body[data-look=supper] .hero>.wrap:first-child{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;min-height:0}
-body[data-look=supper] .uart{order:-1}
-body[data-look=supper] .uart .art{width:150px}
-body[data-look=supper] :is(.hero .kicker,.band>.wrap>.kicker){justify-content:center}
-body[data-look=supper] :is(.q,.lede){margin-inline:auto}
-body[data-look=supper] .q{font-style:italic;font-size:32px}
-body[data-look=supper] .band>.wrap>h2,body[data-look=supper] .band>.wrap>.rule,body[data-look=supper] .rtitle{text-align:center}
-body[data-look=supper] .band>.wrap>h2::after{content:"";display:block;width:56px;height:1px;background:currentColor;opacity:.45;margin:14px auto 0}
-body[data-look=supper] .rtitle{font-style:italic;font-weight:400}
-body[data-look=supper] .rtitle+.lede{text-align:center}
-body[data-look=supper] .prose{margin-inline:auto}
-body[data-look=supper] .rcard{--bg:#fff;--ink:#231a24;background:#fff;color:#231a24;border:0;box-shadow:0 24px 70px rgba(0,0,0,.4)}
-body[data-look=supper] .rc-head{text-align:center}
-body[data-look=supper] .rcard{--t:color-mix(in srgb,var(--c) 16%,#fff)}
-body[data-look=supper] .rcard .ing li.grp{color:var(--ink)}
-body[data-look=supper] .rc-head h3{font-style:italic;font-size:36px}
-body[data-look=supper] .pic{box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent)}
-body[data-look=supper] .mhead.bg-ink{background:color-mix(in srgb,var(--ink) 7%,var(--bg));color:var(--ink)}
-body[data-look=supper] .card .name{font-style:italic;font-size:36px}
-body[data-look=supper] .rswitch .wrap{justify-content:center}
-
-/* LOOK · Test kitchen — a cook's notebook */
-body[data-pattern=graph]{background-image:linear-gradient(rgba(63,124,192,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(63,124,192,.15) 1px,transparent 1px);background-size:24px 24px}
-body[data-look=testkitchen]{--hl:#ffd54a}
-body[data-look=testkitchen] [class*="el-"]{--hl:var(--c)}
-body[data-look=testkitchen] :is(h1,h2,.rtitle){font-weight:700}
-body[data-look=testkitchen] h1{font-size:clamp(44px,6vw,72px)}
-body[data-look=testkitchen] :is(.band>.wrap>h2,.hero h1,.rtitle){width:fit-content;max-width:100%;padding:0 6px;margin-left:-6px;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--hl) 55%,transparent) 58%)}
-body[data-look=testkitchen] .hero:not(.has-img){background:transparent;color:var(--ink);border-bottom:2px solid var(--c)}
-body[data-look=testkitchen] .hero-extras{border-color:var(--line)}
-body[data-look=testkitchen] .uart .art{border-radius:4px;background:#fff;transform:rotate(3deg);box-shadow:0 10px 24px rgba(0,0,0,.14)}
-body[data-look=testkitchen] .uart::before{content:"";position:absolute;top:2px;left:50%;width:96px;height:26px;background:rgba(255,226,120,.85);transform:translateX(-50%) rotate(-4deg);z-index:2}
-body[data-look=testkitchen] .q{font-family:var(--fh);font-weight:500}
-body[data-look=testkitchen] :is(.phead.bg-soft,.rswitch){background:transparent}
-body[data-look=testkitchen] .pic.wide{transform:rotate(-.5deg)}
-body[data-look=testkitchen] .rcard{border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
-body[data-look=testkitchen] .rc-head{border-bottom:2px solid #e46b5d;padding-bottom:14px}
-body[data-look=testkitchen] .stats{border-top:0}
-body[data-look=testkitchen] .num{background:var(--bg);color:var(--ink);border:2px solid var(--ink);font-weight:700}
-body[data-look=testkitchen] :is(.points li,.vcard){background:var(--bg);border:1px solid var(--line);box-shadow:3px 3px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
-body[data-look=testkitchen] .tabs a:not([class*="el-"]){--c:#ffd54a;--on:#1c1a17}
-body[data-look=testkitchen] .tabs a[aria-current=page]{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--c) 60%,transparent) 52%);color:var(--ink);border-radius:0}
-body[data-look=testkitchen] .tabs a[aria-current=page] .dot{background:var(--c)}
-body[data-look=testkitchen] .mhead.bg-ink{background:transparent;color:var(--ink);border-bottom:2px solid var(--ink)}
-body[data-look=testkitchen] .pills a[aria-current=page]{border-radius:4px}
-
-@media(min-width:900px){.rc-body .ing{position:sticky;top:100px;align-self:start}}
-@media(max-width:900px){.cols.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.story{grid-template-columns:minmax(0,1fr)}.mgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){
-  .hero>.wrap:first-child,.agrid,.rc-body,.slide,.pt,.pt.pt-third,.pt.pt-twothirds,.cols,.cols.c2,.cols.c3{grid-template-columns:minmax(0,1fr)}
-  .hero>.wrap:first-child{min-height:0}
-  .uart .art{width:180px}
-  .pt.flip>:first-child{order:0}
-}
-@media(max-width:600px){
-  .brand{width:100%}
-  .steps li{grid-template-columns:36px minmax(0,1fr)}
-  .num{width:34px;height:34px;font-size:17px}
-  .steps li .rc{grid-column:2}
-  .cards{grid-template-columns:minmax(0,1fr)}
-  .card{min-height:0}
-  .ba{grid-template-columns:minmax(0,1fr)}
-  .q{font-size:26px}
-  table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600;font-size:14px}.stack td:empty{display:none}
-}
-@media(prefers-reduced-motion:reduce){.drawer{transition:none}.ss-track{scroll-behavior:auto}}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head>
-<body>
-<div id="app"></div>
-<noscript><p class="band">This portfolio needs JavaScript turned on.</p></noscript>
-<script src="content.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+/* Portfolio content: paste this over the whole of content.js. */
+window.PORTFOLIO = {
+  "theme": {
+    "look": "brigade",
+    "bgImage": "",
+    "pages": {
+      "salt": "testkitchen",
+      "fat": "testkitchen",
+      "acid": "testkitchen",
+      "heat": "testkitchen"
+    },
+    "salt": "#2f5577",
+    "fat": "#b07a12",
+    "acid": "#6c7a10",
+    "heat": "#b3341b",
+    "bg": "",
+    "pattern": "none",
+    "font": "brigade",
+    "photo": "square"
+  },
+  "site": {
+    "cookName": "George Zheng",
+    "subtitle": "Francis Lewis High School - Culinary Arts II student, aspiring to be a mentor & leader in the kitchen."
+  },
+  "about": {
+    "photo": "media/IMG_4916.JPG",
+    "photoAlt": "",
+    "sticker": "",
+    "tagline": "Proactive & Patient ",
+    "quote": "If you fail to plan, then you plan to fail",
+    "quoteBy": "- Benjamin Franklin",
+    "bio": "I started loving food during quarantine, that was when I relied on my parents and siblings the most to make meals. In my house kitchen, I slowly turned into dishwasher to my sisters sous chef, and now: an independent home cook. Cooking became a passion rather than a chore. Now I continue my journey by exploring grocery stores, watching chefs on Youtube and connecting with industry experts like my chef &amp; other food-lovers.\n<br>",
+    "hobbies": "I love playing basketball and badminton. I'm getting into reading more books and improving my literacy.",
+    "goals": "At the end of the tunnel, I see myself cooking dishes in bulk and curating recipes like Chef Neil, commanding and conquering every room I enter like Chef Fab and Chef Tapia: and making the people I love food that I am proud of. I wish that one day I will get to a level in the industry ad still be able to care for myself and my future, with no regrets. Lastly, I hope the food I make will change ones life, stir creativity, or inspire one to be a chef one day like that one day during quarantine when my siblings produced food for me.\t\t",
+    "certifications": "NYC Food Handler Certification",
+    "contact": "",
+    "headings": {
+      "certs": "Culinary Certification"
+    },
+    "layout": [
+      {
+        "sec": "hero",
+        "hidden": false,
+        "bg": "image",
+        "color": "#f4d35e",
+        "bgImage": ""
+      },
+      {
+        "sec": "quote",
+        "hidden": false,
+        "bg": "image",
+        "color": "#f4d35e",
+        "bgImage": "media/d7yhpx3-f699507e-31d4-4b8b-9851-bb1b42eefe06.gif"
+      },
+      {
+        "sec": "cards",
+        "hidden": false,
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": ""
+      },
+      {
+        "sec": "story",
+        "hidden": false,
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": ""
+      }
+    ]
+  },
+  "academic": {
+    "title": "",
+    "intro": "\"Your math needs a little bit of work\" - Chef Neil",
+    "layout": [
+      {
+        "sec": "head",
+        "hidden": false,
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": ""
+      },
+      {
+        "type": "list",
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": "",
+        "heading": "Academic Log ",
+        "text": "",
+        "media": "",
+        "media2": "",
+        "caption": "",
+        "by": "",
+        "flip": false,
+        "size": "medium",
+        "split": "half",
+        "count": 2,
+        "url": "",
+        "ratio": "wide",
+        "slides": [],
+        "cols": [],
+        "items": [
+          {
+            "title": "Food Truck Wars",
+            "text": "1st Place Winner",
+            "media": "media/IMG_0007.jpg",
+            "link": ""
+          },
+          {
+            "title": "CCAP ",
+            "text": "Submitted 11/2/2026",
+            "media": "",
+            "link": ""
+          },
+          {
+            "title": "PSAT",
+            "text": "1300",
+            "media": "",
+            "link": ""
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": "",
+        "heading": "Event Log & Trips",
+        "text": "Skill Development and Chef Demos from Culinary Year 1 and 2",
+        "media": "",
+        "media2": "",
+        "caption": "",
+        "by": "",
+        "flip": false,
+        "size": "medium",
+        "split": "half",
+        "count": 2,
+        "url": "",
+        "ratio": "wide",
+        "slides": [],
+        "cols": [],
+        "items": [
+          {
+            "title": "Hibiscus Island - Spring Popup",
+            "text": "March 2025",
+            "media": "",
+            "link": ""
+          },
+          {
+            "title": "Chinese Tacos Popup ",
+            "text": "Located in Utopia Cafe - made over $500 in sales",
+            "media": "",
+            "link": ""
+          },
+          {
+            "title": "ACME Smoked Fish Facility",
+            "text": "Learned the fish curing process.",
+            "media": "",
+            "link": ""
+          },
+          {
+            "title": "La Studio Tropical",
+            "text": "",
+            "media": "media/55c7c016-c7c7-4176-b710-0341ce9352c0.png",
+            "link": ""
+          },
+          {
+            "title": "",
+            "text": "",
+            "media": "",
+            "link": ""
+          }
+        ]
+      }
+    ]
+  },
+  "units": {
+    "salt": {
+      "layout": [
+        {
+          "sec": "recipe",
+          "hidden": false,
+          "bg": "auto",
+          "color": "#f4d35e",
+          "bgImage": ""
+        },
+        {
+          "sec": "classwork",
+          "hidden": true,
+          "bg": "auto",
+          "color": "#f4d35e",
+          "bgImage": ""
+        },
+        {
+          "sec": "reflection",
+          "hidden": false,
+          "bg": "auto",
+          "color": "#f4d35e",
+          "bgImage": ""
+        }
+      ],
+      "title": "",
+      "quote": "\"Remember to salt in layers\"",
+      "quoteBy": "- Chef Neil Syham",
+      "intro": "",
+      "heroBg": "",
+      "sticker": "",
+      "headings": {
+        "reflection": "(The Spatchcock Chicken Unit) - Time builds flavor"
+      },
+      "recipes": [
+        {
+          "title": "Wet-Brined Shredded Beef & Peppers with Rice",
+          "description": "24 hours wet brine builds flavor and tenderizes meat. The recipe works well with any tough slice of meat. ",
+          "heroPhoto": "media/IMG_4429.png",
+          "heroAlt": "",
+          "heroCaption": "Stir Fried Shredded Beef & Peppers and Rice 牛角椒炒牛肉丝盖饭 (niú jiǎo jiāo chǎo niú ròu sī gài fàn) ",
+          "trust": "This dish only takes 60 seconds to cook and I serve my family this dish everyday. It is gone in the fridge after 2 days. I learned that time builds flavor and it is important to use minimal salt because the soy sauce is marinating the meat already. ",
+          "hook": "Classic food court special. This dish is gone in the fridge after 2 days. A dish that was inspired by my Fuzhounese heritage.",
+          "whyMade": "I made this dish because I wanted to share a dish I was confident and simple enough to start off with. Fortunately, I had all these ingredients in my fridge so accessibility was a part of my reason for making the dish.",
+          "headings": {},
+          "keyIngredients": [
+            {
+              "item": "Garlic",
+              "why": "Adds color. Is essential in Chinese dishes",
+              "source": "N",
+              "swap": "Garlic Powder "
+            },
+            {
+              "item": "Beef Chuck",
+              "why": "Is the protein and carries all the flavors of the peppers and garlic.",
+              "source": "Y",
+              "swap": "Any lean piece of meat"
+            },
+            {
+              "item": "Corn Starch & Baking Soda",
+              "why": "Tenderizing agent, helps loosen fibers of the meat",
+              "source": "N",
+              "swap": "Onions "
+            }
+          ],
+          "process": [
+            {
+              "media": "",
+              "text": "",
+              "cue": "",
+              "point": false
+            }
+          ],
+          "elementPoints": [
+            {
+              "where": "Marination process",
+              "why": "It enters during the marination process so that the soy sauce has time to <b>diffuse into the meat. </b>"
+            },
+            {
+              "where": "Peppers",
+              "why": "The peppers bloom and wake up, and that flavor is enhanced with "
+            }
+          ],
+          "yield": "2 ",
+          "portion": "32 oz of steak",
+          "prepTime": "15 min + 24h wet brine",
+          "cookTime": "10 min",
+          "totalTime": "25 min active",
+          "leadTime": "",
+          "ingredients": [
+            {
+              "group": "Main Ingredients"
+            },
+            "5 cloves of garlic, minced\n",
+            "3 medium sized longhorn peppers thin diagonal cuts\n",
+            "2 pounds (lbs) beef chuck roast, thin slices \n\n",
+            {
+              "group": "Marinade"
+            },
+            "1 tbsp dark soy sauce",
+            "2 tbsp soy sauce",
+            "1 tbsp oyster sauce\n",
+            "2 teaspoon corn starch \n",
+            " 1 teaspoon baking powder"
+          ],
+          "steps": [
+            {
+              "action": "Place sliced meat inside marinade container & wash twice with water to release myoglobin & release gamey odors.",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "With hand in container, squeeze all moisture out of meat to maximize maillard reaction\n",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Once liquid is extracted from meat, incorporate soy sauce, dark soy sauce & oysters sauce.",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": true
+            },
+            {
+              "action": "Followed by corn starch, baking powder, & oil.\n",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Marinate for 24 hours\n\n",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Turn on the heat \n",
+              "heat": "medium",
+              "time": "",
+              "cue": "till smoking",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "When the wok starts smoking, add in salt & longhorn peppers.\n",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": true
+            },
+            {
+              "action": "Stir until you start to cough & the peppers start to develop color.",
+              "heat": "",
+              "time": "",
+              "cue": "Remove when spicy aroma makes you cough",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Remove from pan\n",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Add oil & meat (let oil heat up)",
+              "heat": "",
+              "time": "",
+              "cue": "Pan should sizzle when meat is placed on oil",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Immediately use chef press to press down onto the wok (maximize maillard reaction)\n",
+              "heat": "",
+              "time": "",
+              "cue": "Hear the sizzling and the meat come into contact with the pan.",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Do not touch the meat while it is cooking.\n",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "After the moisture of the meat starts to evaporate, flip the meat.\n",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Add garlic.",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Place the chef press again on the meat without touching it.",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Add peppers\n",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Stir fry together\n",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Taste (if too salty, add sugar) (if too gamey, then the prep was wrong)\n",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            }
+          ],
+          "notes": "Don't marinate for too long or the meat will start to turn brown. ",
+          "storage": "Can store in the fridge for a week. Microwave for 30 seconds to reheat.",
+          "allergens": "Soy, Gluten, Sulfites",
+          "map": "Soy sauce &amp; oyster sauce --&gt; Meat --&gt; Salt &amp; peppers ",
+          "video": {
+            "src": "https://youtu.be/JvUYyKtDZRM?si=v9c4fOAeZb4d3mSw",
+            "caption": ""
+          },
+          "variations": [
+            {
+              "title": "Korean BBQ Style Beef and Peppers",
+              "text": "The marinade consists of: garlic,ginger, soy sauce, fruit, and sesame oil."
+            },
+            {
+              "title": "",
+              "text": ""
+            }
+          ],
+          "mistakes": "Excessive amount of oyster sauce caused the meat to have only one flavor\n\nFlipping meat to early prevents mallard reaction.\n\n<br>",
+          "scaling": "To make for a large group just make sure there is 2:1 ratio of soy sauce to oyster sauce.",
+          "pairings": "Citrus Juice or Coconut Milk pairs well.",
+          "closing": "This recipe is a shout out to my aunt who came from China and shared the recipe to my family. This is a classic chinese dish that is enjoyed by me and my family at food courts, so we were motivated to replicate it. ",
+          "layout": [
+            {
+              "sec": "intro",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "hero",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "why",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "key",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "process",
+              "hidden": true,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "points",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "card",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "video",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "variations",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "extras",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "closing",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            }
+          ]
+        },
+        {
+          "title": "Grilled Peanut Mushroom Skewers",
+          "description": "Peanut-hoison mixture adds complexity and sticks onto vegetables like glue. ",
+          "heroPhoto": "media/IMG_6834.jpg",
+          "heroAlt": "",
+          "heroCaption": "Grilled Skewers",
+          "trust": "I've messed up kebabs before and made ground beef instead. But I came back and revisited skewers, using different flavors and food I've tasted before. I present to you, grilled mushroom skewers marinated in peanut-hoison sauce with a drizzle of spicy doubanjiang sauce.",
+          "hook": "The star of this dish is the sauce, it coats the skewers and allows the spicy sauce to stick on. Try it once and you'll make it forever.",
+          "whyMade": "These ingredients were all stored in my home fridge and I thought they would work well in either a stir-fry or skewers. Because all the ingredients were vegetables and I usually am more comfortable with working with proteins, it was a challenge to come up with this recipe. In the end, it worked and I'm glad I could share this with my father who is vegan.",
+          "headings": {},
+          "keyIngredients": [
+            {
+              "item": "Peanut Butter",
+              "why": "Coats the vegetables and adds rich flavor that complements the mushroom.",
+              "source": "Y",
+              "swap": ""
+            },
+            {
+              "item": "Rice-cake",
+              "why": "Provides texture and a nice chew ",
+              "source": "N",
+              "swap": "Tofu"
+            },
+            {
+              "item": "Doubanjiang",
+              "why": "Adds spicy kick and contrast to the green dish",
+              "source": "Y",
+              "swap": "Gochujang"
+            }
+          ],
+          "process": [
+            {
+              "media": "",
+              "text": "",
+              "cue": "",
+              "point": false
+            }
+          ],
+          "elementPoints": [
+            {
+              "where": "",
+              "why": ""
+            }
+          ],
+          "yield": "",
+          "portion": "",
+          "prepTime": "15 min",
+          "cookTime": "15 min",
+          "totalTime": "30 min",
+          "leadTime": "",
+          "ingredients": [
+            {
+              "group": "Main Ingredients"
+            },
+            "15 skewer sticks",
+            "1/4 cup onion, bite sized",
+            "1/4 cup mushroom, bite sized ",
+            "1/4 cup chives, bite sized",
+            {
+              "group": "Sauce"
+            },
+            "2 cloves garlic, minced",
+            "2 tbsp neutral oil",
+            "1 cup peanut butter",
+            "1/2 cup hoison sauce",
+            "2 tbsp lime juice",
+            {
+              "group": "Drizzle"
+            },
+            "2 tbsp soy sauce",
+            "1 tsp sesame oil",
+            "1 tbsp honey",
+            "1 tsp dou ban jian",
+            "1 tbsp sesame seeds"
+          ],
+          "steps": [
+            {
+              "action": "Soak your skewers in a tub of water for 24 hours",
+              "heat": "",
+              "time": "",
+              "cue": "This prevents burning while grilling.",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Pan on medium heat",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Oil & garlic in",
+              "heat": "",
+              "time": "",
+              "cue": "Once garlic aroma comes out, add in rest.",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Add hoison & peanut butter. ",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": true
+            },
+            {
+              "action": "Add water to help dissolve",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Cook until the sauce thickens ",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Consolidate in mise en place container to let cool",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "In a mixing bowl combine cut vege & peanut sauce",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Mix until well incorporated",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Combine all drizzle ingredients and mix until uniform.",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": true
+            },
+            {
+              "action": "Prepare a pastry brush for drizzling on skewers while grilling",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Grab a skewer and put one of each vegetable on top of each other. ",
+              "heat": "",
+              "time": "",
+              "cue": "Leave space in between so that grill makes contact with vegetable evenly",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "After skewers are built, drizzle sauce on top and brush.",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Turn grill on high heat and use pam to oil it.",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Place skewers near edge of grill for easier flipping.",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Flip every 30 seconds to prevent burning and allow even cooking",
+              "heat": "",
+              "time": "",
+              "cue": "Spicy & nutty notes.",
+              "temp": "",
+              "point": false
+            },
+            {
+              "action": "Flip from first placed on grill to last placed on grill order to ensure even cooking times.",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            }
+          ],
+          "notes": "Use any vegetables you have that don't have too much water content.",
+          "storage": "Store in fridge for 4-5 days, airfry for 350F for 5 minutes.",
+          "allergens": "Soy, Peanut, Sulfites, Wheat, Sesame",
+          "map": "Peanut sauce --&gt; Vegetables --&gt; Doubanjiang --&gt; Soy sauce ",
+          "video": {
+            "src": "https://youtu.be/sd06KGZxL28",
+            "caption": ""
+          },
+          "variations": [
+            {
+              "title": "",
+              "text": ""
+            },
+            {
+              "title": "",
+              "text": ""
+            }
+          ],
+          "mistakes": "The vegetables kept sticking onto the grill because I wasn't flipping enough. I included high water content vegetables such as enoki mushrooms &amp; napa cabbage as well which had a mushy texture when cooked. \n\nMy mise en place was too messy and I could've been more efficient with my materials. \n\nI threw vegetables in the sink and Chef chastised me.",
+          "scaling": "Make sure the peanut sauce to hoison ratio is 2:1. Have equal parts vegetables. The honey to doubanjian ratio is 2:1.",
+          "pairings": "Pair with ginger-ale or beer ",
+          "closing": "Make food that makes your parents feel like children again",
+          "layout": [
+            {
+              "sec": "intro",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "hero",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "why",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "key",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "process",
+              "hidden": true,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "points",
+              "hidden": true,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "card",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "video",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "variations",
+              "hidden": true,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "extras",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "closing",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            }
+          ]
+        }
+      ],
+      "classIntro": "",
+      "classwork": [
+        {
+          "media": "",
+          "title": "",
+          "text": ""
+        }
+      ],
+      "reflection": "<div><b><span class=\"t-lg\">You are prepping a whole 5-pound chicken to roast for dinner tomorrow night. Using what you read, </span></b></div><div><b><span class=\"t-lg\"><br></span></b></div><b><span class=\"t-lg\">Explain how you would salt it</span></b>\n\nSince proteins tenderize &amp; are more flavorful when pre-salted a day or two earlier, I would salt the chicken spatch-cock style. By salting the chicken while it's in spatch-cock position, I can ensure that the salt evenly diffuses in the meat. When I add salt to each section of the chicken, it also helps add color &amp; texture to the chicken. One thing to keep in mind is that the meat will release some of its moisture due to osmosis, so it is important to pat the chicken dry before roasting.\n\n<b><span class=\"t-lg\">When you would salt the chicken and why timing matters more than amount \n</span></b>\nSamin emphasizes the importance of salting within &amp; salting in layers where potential flavor will be missing if salt isn’t added, so assuming I include flavor enhancers like vegetables, I would layer that with salt&amp; oil. Afterwards, I would lay my chicken on top and salt it again with a drying agent containing baking powder.\n\nA large amount of salt after cooking chicken will never taste the same as pre-salted chicken, layered with on salt on the chicken's bed of aromatics &amp; skin. Salt adds flavor into chicken because of diffusion, but the most significant difference between a amazing dish and a good dish is the amount of  time salt was able to diffuse in the chicken. The more time the salt could diffuse, the more delicious. One thing to note if meat is salted for too long, the strands of proteins will start to cure &amp; affect the texture of the meat. In many cases, meat will taste dry. The good thing with salting beforehand however, is that there is a higher margin of error of drying your meat because salt helps retain moisture &amp; tenderize meat.\n\n<span class=\"t-lg\"><b>What the salt does to the meat as it cooks.</b></span>\nSalt denatures (breaks down proteins) the chicken as it cooks and the result is a more tender and juicy chicken that retains its moisture and is not pooling out its juices. The juices will pool out if the chicken is not rested for at least 5 minutes.\n<span class=\"t-lg\"><b>Then explain what you would do differently if you forgot and only had about an hour before cooking. </b></span>\nI would bring my chicken to room temperature &amp; salt my chicken immediately to let the diffusion process start. Afterwards, I would crank up my oven, then start spatch-cocking the chicken. With 30 minutes left after preparation, the chicken goes into the oven and will be finished before dinner.\n<br>"
+    },
+    "fat": {
+      "layout": [
+        {
+          "sec": "recipe",
+          "hidden": false,
+          "bg": "auto",
+          "color": "#f4d35e",
+          "bgImage": ""
+        },
+        {
+          "sec": "classwork",
+          "hidden": false,
+          "bg": "auto",
+          "color": "#f4d35e",
+          "bgImage": ""
+        },
+        {
+          "sec": "reflection",
+          "hidden": false,
+          "bg": "auto",
+          "color": "#f4d35e",
+          "bgImage": ""
+        }
+      ],
+      "title": "",
+      "quote": "",
+      "quoteBy": "",
+      "intro": "",
+      "heroBg": "",
+      "sticker": "",
+      "headings": {},
+      "recipes": [
+        {
+          "title": "",
+          "description": "",
+          "heroPhoto": "",
+          "heroAlt": "",
+          "heroCaption": "",
+          "trust": "",
+          "hook": "",
+          "whyMade": "",
+          "headings": {},
+          "keyIngredients": [
+            {
+              "item": "",
+              "why": "",
+              "source": "",
+              "swap": ""
+            }
+          ],
+          "process": [
+            {
+              "media": "",
+              "text": "",
+              "cue": "",
+              "point": false
+            }
+          ],
+          "elementPoints": [
+            {
+              "where": "",
+              "why": ""
+            }
+          ],
+          "yield": "",
+          "portion": "",
+          "prepTime": "",
+          "cookTime": "",
+          "totalTime": "",
+          "leadTime": "",
+          "ingredients": [
+            ""
+          ],
+          "steps": [
+            {
+              "action": "",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            }
+          ],
+          "notes": "",
+          "storage": "",
+          "allergens": "",
+          "map": "",
+          "video": {
+            "src": "",
+            "caption": ""
+          },
+          "variations": [
+            {
+              "title": "",
+              "text": ""
+            },
+            {
+              "title": "",
+              "text": ""
+            }
+          ],
+          "mistakes": "",
+          "scaling": "",
+          "pairings": "",
+          "closing": "",
+          "layout": [
+            {
+              "sec": "intro",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "hero",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "why",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "key",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "process",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "points",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "card",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "video",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "variations",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "extras",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "closing",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            }
+          ]
+        },
+        {
+          "title": "",
+          "description": "",
+          "heroPhoto": "",
+          "heroAlt": "",
+          "heroCaption": "",
+          "trust": "",
+          "hook": "",
+          "whyMade": "",
+          "headings": {},
+          "keyIngredients": [
+            {
+              "item": "",
+              "why": "",
+              "source": "",
+              "swap": ""
+            }
+          ],
+          "process": [
+            {
+              "media": "",
+              "text": "",
+              "cue": "",
+              "point": false
+            }
+          ],
+          "elementPoints": [
+            {
+              "where": "",
+              "why": ""
+            }
+          ],
+          "yield": "",
+          "portion": "",
+          "prepTime": "",
+          "cookTime": "",
+          "totalTime": "",
+          "leadTime": "",
+          "ingredients": [
+            ""
+          ],
+          "steps": [
+            {
+              "action": "",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            }
+          ],
+          "notes": "",
+          "storage": "",
+          "allergens": "",
+          "map": "",
+          "video": {
+            "src": "",
+            "caption": ""
+          },
+          "variations": [
+            {
+              "title": "",
+              "text": ""
+            },
+            {
+              "title": "",
+              "text": ""
+            }
+          ],
+          "mistakes": "",
+          "scaling": "",
+          "pairings": "",
+          "closing": "",
+          "layout": [
+            {
+              "sec": "intro",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "hero",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "why",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "key",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "process",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "points",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "card",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "video",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "variations",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "extras",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "closing",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            }
+          ]
+        }
+      ],
+      "classIntro": "",
+      "classwork": [
+        {
+          "media": "",
+          "title": "",
+          "text": ""
+        }
+      ],
+      "reflection": ""
+    },
+    "acid": {
+      "layout": [
+        {
+          "sec": "recipe",
+          "hidden": false,
+          "bg": "auto",
+          "color": "#f4d35e",
+          "bgImage": ""
+        },
+        {
+          "sec": "classwork",
+          "hidden": false,
+          "bg": "auto",
+          "color": "#f4d35e",
+          "bgImage": ""
+        },
+        {
+          "sec": "reflection",
+          "hidden": false,
+          "bg": "auto",
+          "color": "#f4d35e",
+          "bgImage": ""
+        }
+      ],
+      "title": "",
+      "quote": "",
+      "quoteBy": "",
+      "intro": "",
+      "heroBg": "",
+      "sticker": "",
+      "headings": {},
+      "recipes": [
+        {
+          "title": "",
+          "description": "",
+          "heroPhoto": "",
+          "heroAlt": "",
+          "heroCaption": "",
+          "trust": "",
+          "hook": "",
+          "whyMade": "",
+          "headings": {},
+          "keyIngredients": [
+            {
+              "item": "",
+              "why": "",
+              "source": "",
+              "swap": ""
+            }
+          ],
+          "process": [
+            {
+              "media": "",
+              "text": "",
+              "cue": "",
+              "point": false
+            }
+          ],
+          "elementPoints": [
+            {
+              "where": "",
+              "why": ""
+            }
+          ],
+          "yield": "",
+          "portion": "",
+          "prepTime": "",
+          "cookTime": "",
+          "totalTime": "",
+          "leadTime": "",
+          "ingredients": [
+            ""
+          ],
+          "steps": [
+            {
+              "action": "",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            }
+          ],
+          "notes": "",
+          "storage": "",
+          "allergens": "",
+          "map": "",
+          "video": {
+            "src": "",
+            "caption": ""
+          },
+          "variations": [
+            {
+              "title": "",
+              "text": ""
+            },
+            {
+              "title": "",
+              "text": ""
+            }
+          ],
+          "mistakes": "",
+          "scaling": "",
+          "pairings": "",
+          "closing": "",
+          "layout": [
+            {
+              "sec": "intro",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "hero",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "why",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "key",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "process",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "points",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "card",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "video",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "variations",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "extras",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "closing",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            }
+          ]
+        },
+        {
+          "title": "",
+          "description": "",
+          "heroPhoto": "",
+          "heroAlt": "",
+          "heroCaption": "",
+          "trust": "",
+          "hook": "",
+          "whyMade": "",
+          "headings": {},
+          "keyIngredients": [
+            {
+              "item": "",
+              "why": "",
+              "source": "",
+              "swap": ""
+            }
+          ],
+          "process": [
+            {
+              "media": "",
+              "text": "",
+              "cue": "",
+              "point": false
+            }
+          ],
+          "elementPoints": [
+            {
+              "where": "",
+              "why": ""
+            }
+          ],
+          "yield": "",
+          "portion": "",
+          "prepTime": "",
+          "cookTime": "",
+          "totalTime": "",
+          "leadTime": "",
+          "ingredients": [
+            ""
+          ],
+          "steps": [
+            {
+              "action": "",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            }
+          ],
+          "notes": "",
+          "storage": "",
+          "allergens": "",
+          "map": "",
+          "video": {
+            "src": "",
+            "caption": ""
+          },
+          "variations": [
+            {
+              "title": "",
+              "text": ""
+            },
+            {
+              "title": "",
+              "text": ""
+            }
+          ],
+          "mistakes": "",
+          "scaling": "",
+          "pairings": "",
+          "closing": "",
+          "layout": [
+            {
+              "sec": "intro",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "hero",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "why",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "key",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "process",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "points",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "card",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "video",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "variations",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "extras",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "closing",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            }
+          ]
+        }
+      ],
+      "classIntro": "",
+      "classwork": [
+        {
+          "media": "",
+          "title": "",
+          "text": ""
+        }
+      ],
+      "reflection": ""
+    },
+    "heat": {
+      "layout": [
+        {
+          "sec": "recipe",
+          "hidden": false,
+          "bg": "auto",
+          "color": "#f4d35e",
+          "bgImage": ""
+        },
+        {
+          "sec": "classwork",
+          "hidden": false,
+          "bg": "auto",
+          "color": "#f4d35e",
+          "bgImage": ""
+        },
+        {
+          "sec": "reflection",
+          "hidden": false,
+          "bg": "auto",
+          "color": "#f4d35e",
+          "bgImage": ""
+        }
+      ],
+      "title": "",
+      "quote": "",
+      "quoteBy": "",
+      "intro": "",
+      "heroBg": "",
+      "sticker": "",
+      "headings": {},
+      "recipes": [
+        {
+          "title": "",
+          "description": "",
+          "heroPhoto": "",
+          "heroAlt": "",
+          "heroCaption": "",
+          "trust": "",
+          "hook": "",
+          "whyMade": "",
+          "headings": {},
+          "keyIngredients": [
+            {
+              "item": "",
+              "why": "",
+              "source": "",
+              "swap": ""
+            }
+          ],
+          "process": [
+            {
+              "media": "",
+              "text": "",
+              "cue": "",
+              "point": false
+            }
+          ],
+          "elementPoints": [
+            {
+              "where": "",
+              "why": ""
+            }
+          ],
+          "yield": "",
+          "portion": "",
+          "prepTime": "",
+          "cookTime": "",
+          "totalTime": "",
+          "leadTime": "",
+          "ingredients": [
+            ""
+          ],
+          "steps": [
+            {
+              "action": "",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            }
+          ],
+          "notes": "",
+          "storage": "",
+          "allergens": "",
+          "map": "",
+          "video": {
+            "src": "",
+            "caption": ""
+          },
+          "variations": [
+            {
+              "title": "",
+              "text": ""
+            },
+            {
+              "title": "",
+              "text": ""
+            }
+          ],
+          "mistakes": "",
+          "scaling": "",
+          "pairings": "",
+          "closing": "",
+          "layout": [
+            {
+              "sec": "intro",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "hero",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "why",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "key",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "process",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "points",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "card",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "video",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "variations",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "extras",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "closing",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            }
+          ]
+        },
+        {
+          "title": "",
+          "description": "",
+          "heroPhoto": "",
+          "heroAlt": "",
+          "heroCaption": "",
+          "trust": "",
+          "hook": "",
+          "whyMade": "",
+          "headings": {},
+          "keyIngredients": [
+            {
+              "item": "",
+              "why": "",
+              "source": "",
+              "swap": ""
+            }
+          ],
+          "process": [
+            {
+              "media": "",
+              "text": "",
+              "cue": "",
+              "point": false
+            }
+          ],
+          "elementPoints": [
+            {
+              "where": "",
+              "why": ""
+            }
+          ],
+          "yield": "",
+          "portion": "",
+          "prepTime": "",
+          "cookTime": "",
+          "totalTime": "",
+          "leadTime": "",
+          "ingredients": [
+            ""
+          ],
+          "steps": [
+            {
+              "action": "",
+              "heat": "",
+              "time": "",
+              "cue": "",
+              "temp": "",
+              "point": false
+            }
+          ],
+          "notes": "",
+          "storage": "",
+          "allergens": "",
+          "map": "",
+          "video": {
+            "src": "",
+            "caption": ""
+          },
+          "variations": [
+            {
+              "title": "",
+              "text": ""
+            },
+            {
+              "title": "",
+              "text": ""
+            }
+          ],
+          "mistakes": "",
+          "scaling": "",
+          "pairings": "",
+          "closing": "",
+          "layout": [
+            {
+              "sec": "intro",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "hero",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "why",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "key",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "process",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "points",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "card",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "video",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "variations",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "extras",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            },
+            {
+              "sec": "closing",
+              "hidden": false,
+              "bg": "auto",
+              "color": "#f4d35e",
+              "bgImage": ""
+            }
+          ]
+        }
+      ],
+      "classIntro": "",
+      "classwork": [
+        {
+          "media": "",
+          "title": "",
+          "text": ""
+        }
+      ],
+      "reflection": ""
+    }
+  },
+  "career": {
+    "title": "",
+    "intro": "",
+    "layout": [
+      {
+        "sec": "head",
+        "hidden": false,
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": ""
+      },
+      {
+        "type": "list",
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": "",
+        "heading": "Resume & post-secondary plans",
+        "text": "",
+        "media": "",
+        "media2": "",
+        "caption": "",
+        "by": "",
+        "flip": false,
+        "size": "medium",
+        "split": "half",
+        "count": 2,
+        "url": "",
+        "ratio": "wide",
+        "slides": [],
+        "cols": [],
+        "items": [
+          {
+            "title": "",
+            "text": "",
+            "media": "",
+            "link": ""
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": "",
+        "heading": "Industry certifications",
+        "text": "",
+        "media": "",
+        "media2": "",
+        "caption": "",
+        "by": "",
+        "flip": false,
+        "size": "medium",
+        "split": "half",
+        "count": 2,
+        "url": "",
+        "ratio": "wide",
+        "slides": [],
+        "cols": [],
+        "items": [
+          {
+            "title": "",
+            "text": "",
+            "media": "",
+            "link": ""
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": "",
+        "heading": "Acceptances, internships & job shadowing",
+        "text": "",
+        "media": "",
+        "media2": "",
+        "caption": "",
+        "by": "",
+        "flip": false,
+        "size": "medium",
+        "split": "half",
+        "count": 2,
+        "url": "",
+        "ratio": "wide",
+        "slides": [],
+        "cols": [],
+        "items": [
+          {
+            "title": "",
+            "text": "",
+            "media": "",
+            "link": ""
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": "",
+        "heading": "Jobs & community service",
+        "text": "",
+        "media": "",
+        "media2": "",
+        "caption": "",
+        "by": "",
+        "flip": false,
+        "size": "medium",
+        "split": "half",
+        "count": 2,
+        "url": "",
+        "ratio": "wide",
+        "slides": [],
+        "cols": [],
+        "items": [
+          {
+            "title": "",
+            "text": "",
+            "media": "",
+            "link": ""
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": "",
+        "heading": "Awards, scholarships & test scores",
+        "text": "",
+        "media": "",
+        "media2": "",
+        "caption": "",
+        "by": "",
+        "flip": false,
+        "size": "medium",
+        "split": "half",
+        "count": 2,
+        "url": "",
+        "ratio": "wide",
+        "slides": [],
+        "cols": [],
+        "items": [
+          {
+            "title": "",
+            "text": "",
+            "media": "",
+            "link": ""
+          }
+        ]
+      }
+    ]
+  },
+  "menu": {
+    "name": "",
+    "intro": "",
+    "headings": {},
+    "layout": [
+      {
+        "sec": "head",
+        "hidden": false,
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": ""
+      },
+      {
+        "sec": "board",
+        "hidden": false,
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": ""
+      },
+      {
+        "sec": "gallery",
+        "hidden": false,
+        "bg": "auto",
+        "color": "#f4d35e",
+        "bgImage": ""
+      }
+    ]
+  }
+};
