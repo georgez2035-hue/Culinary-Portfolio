@@ -141,31 +141,31 @@ window.PORTFOLIO = {
         "items": [
           {
             "title": "Hibiscus Island - Spring Popup",
-            "text": "March 2025",
-            "media": "",
+            "text": "Served 5 Chefs and recieved all 5 star reviews.",
+            "media": "media/Hibi.jpg",
             "link": ""
           },
           {
             "title": "Chinese Tacos Popup ",
             "text": "Located in Utopia Cafe - made over $500 in sales",
-            "media": "",
+            "media": "media/573545100_17850193221585613_7810256025015103758_n.jpg",
             "link": ""
           },
           {
             "title": "ACME Smoked Fish Facility",
             "text": "Learned the fish curing process.",
-            "media": "",
+            "media": "media/Acmesmokedfish-01-ringlogo-Blue-Rgb-2000px-w-300ppi_1.png",
             "link": ""
           },
           {
             "title": "La Studio Tropical",
-            "text": "",
+            "text": "Creative Project with Chef Stephanie Bonnin",
             "media": "media/55c7c016-c7c7-4176-b710-0341ce9352c0.png",
             "link": ""
           },
           {
-            "title": "",
-            "text": "",
+            "title": "PTA Event",
+            "text": "Represented culinary program and met PTA leadership team.",
             "media": "",
             "link": ""
           }
@@ -202,14 +202,14 @@ window.PORTFOLIO = {
       "quote": "\"Remember to salt in layers\"",
       "quoteBy": "- Chef Neil Syham",
       "intro": "",
-      "heroBg": "",
+      "heroBg": "media/salt-on-the-plains-of-salar-de-uyuni--bolivia--984096964-5c61dd4546e0fb00017dd6cd.jpg",
       "sticker": "",
       "headings": {
         "reflection": "(The Spatchcock Chicken Unit) - Time builds flavor"
       },
       "recipes": [
         {
-          "title": "Wet-Brined Shredded Beef & Peppers with Rice",
+          "title": "Wet-Brined Shredded Beef & Peppers with Rice ",
           "description": "24 hours wet brine builds flavor and tenderizes meat. The recipe works well with any tough slice of meat. ",
           "heroPhoto": "media/IMG_4429.png",
           "heroAlt": "",
@@ -252,7 +252,7 @@ window.PORTFOLIO = {
               "why": "It enters during the marination process so that the soy sauce has time to <b>diffuse into the meat. </b>"
             },
             {
-              "where": "Peppers",
+              "where": "Long horn peppers",
               "why": "The peppers bloom and wake up, and that flavor is enhanced with "
             }
           ],
@@ -436,10 +436,6 @@ window.PORTFOLIO = {
             {
               "title": "Korean BBQ Style Beef and Peppers",
               "text": "The marinade consists of: garlic,ginger, soy sauce, fruit, and sesame oil."
-            },
-            {
-              "title": "",
-              "text": ""
             }
           ],
           "mistakes": "Excessive amount of oyster sauce caused the meat to have only one flavor\n\nFlipping meat to early prevents mallard reaction.\n\n<br>",
@@ -527,7 +523,7 @@ window.PORTFOLIO = {
           ]
         },
         {
-          "title": "Grilled Peanut Mushroom Skewers",
+          "title": "Grilled Peanut Mushroom Skewers (VEG)",
           "description": "Peanut-hoison mixture adds complexity and sticks onto vegetables like glue. ",
           "heroPhoto": "media/IMG_6834.jpg",
           "heroAlt": "",
@@ -850,7 +846,7 @@ window.PORTFOLIO = {
           "text": ""
         }
       ],
-      "reflection": "<div><b><span class=\"t-lg\">You are prepping a whole 5-pound chicken to roast for dinner tomorrow night. Using what you read, </span></b></div><div><b><span class=\"t-lg\"><br></span></b></div><b><span class=\"t-lg\">Explain how you would salt it</span></b>\n\nSince proteins tenderize &amp; are more flavorful when pre-salted a day or two earlier, I would salt the chicken spatch-cock style. By salting the chicken while it's in spatch-cock position, I can ensure that the salt evenly diffuses in the meat. When I add salt to each section of the chicken, it also helps add color &amp; texture to the chicken. One thing to keep in mind is that the meat will release some of its moisture due to osmosis, so it is important to pat the chicken dry before roasting.\n\n<b><span class=\"t-lg\">When you would salt the chicken and why timing matters more than amount \n</span></b>\nSamin emphasizes the importance of salting within &amp; salting in layers where potential flavor will be missing if salt isn’t added, so assuming I include flavor enhancers like vegetables, I would layer that with salt&amp; oil. Afterwards, I would lay my chicken on top and salt it again with a drying agent containing baking powder.\n\nA large amount of salt after cooking chicken will never taste the same as pre-salted chicken, layered with on salt on the chicken's bed of aromatics &amp; skin. Salt adds flavor into chicken because of diffusion, but the most significant difference between a amazing dish and a good dish is the amount of  time salt was able to diffuse in the chicken. The more time the salt could diffuse, the more delicious. One thing to note if meat is salted for too long, the strands of proteins will start to cure &amp; affect the texture of the meat. In many cases, meat will taste dry. The good thing with salting beforehand however, is that there is a higher margin of error of drying your meat because salt helps retain moisture &amp; tenderize meat.\n\n<span class=\"t-lg\"><b>What the salt does to the meat as it cooks.</b></span>\nSalt denatures (breaks down proteins) the chicken as it cooks and the result is a more tender and juicy chicken that retains its moisture and is not pooling out its juices. The juices will pool out if the chicken is not rested for at least 5 minutes.\n<span class=\"t-lg\"><b>Then explain what you would do differently if you forgot and only had about an hour before cooking. </b></span>\nI would bring my chicken to room temperature &amp; salt my chicken immediately to let the diffusion process start. Afterwards, I would crank up my oven, then start spatch-cocking the chicken. With 30 minutes left after preparation, the chicken goes into the oven and will be finished before dinner.\n<br>"
+      "reflection": "<div><b><span class=\"t-lg\">You are prepping a whole 5-pound chicken to roast for dinner tomorrow night. Using what you read, </span></b></div><div><b><span class=\"t-lg\"><br></span></b></div><b><span class=\"t-lg\">Explain how you would salt it</span></b>\n\nSince proteins tenderize &amp; are more flavorful when pre-salted a day or two earlier, I would salt the chicken spatch-cock style. By salting the chicken while it's in spatch-cock position, I can ensure that the salt evenly diffuses in the meat. When I add salt to each section of the chicken, it also helps add color &amp; texture to the chicken. One thing to keep in mind is that the meat will release some of its moisture due to osmosis, so it is important to pat the chicken dry before roasting.\n\n<b><span class=\"t-lg\">When you would salt the chicken and why timing matters more than amount \n</span></b>\nSamin emphasizes the importance of salting within &amp; salting in layers where potential flavor will be missing if salt isn’t added, so assuming I include flavor enhancers like vegetables, I would layer that with salt&amp; oil. Afterwards, I would lay my chicken on top and salt it again with a drying agent containing baking powder.\n\nA large amount of salt after cooking chicken will never taste the same as pre-salted chicken, layered with on salt on the chicken's bed of aromatics &amp; skin. Salt adds flavor into chicken because of diffusion, but the most significant difference between a amazing dish and a good dish is the amount of  time salt was able to diffuse in the chicken. The more time the salt could diffuse, the more delicious. One thing to note if meat is salted for too long, the strands of proteins will start to cure &amp; affect the texture of the meat. In many cases, meat will taste dry. The good thing with salting beforehand however, is that there is a higher margin of error of drying your meat because salt helps retain moisture &amp; tenderize meat.\n\n<span class=\"t-lg\"><b>What the salt does to the meat as it cooks.</b></span>\n<div>Salt denatures (breaks down proteins) the chicken as it cooks and the result is a more tender and juicy chicken that retains its moisture and is not pooling out its juices. The juices will pool out if the chicken is not rested for at least 5 minutes.</div><div><br></div><span class=\"t-lg\"><b>Then explain what you would do differently if you forgot and only had about an hour before cooking. </b></span>\nI would bring my chicken to room temperature &amp; salt my chicken immediately to let the diffusion process start. Afterwards, I would crank up my oven, then start spatch-cocking the chicken. With 30 minutes left after preparation, the chicken goes into the oven and will be finished before dinner.\n<br>"
     },
     "fat": {
       "layout": [
