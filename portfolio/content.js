@@ -148,7 +148,7 @@ window.PORTFOLIO = {
           {
             "title": "Chinese Tacos Popup ",
             "text": "Located in Utopia Cafe - made over $500 in sales",
-            "media": "media/573545100_17850193221585613_7810256025015103758_n.jpg",
+            "media": "media/Chitacs.jpg",
             "link": ""
           },
           {
@@ -202,7 +202,7 @@ window.PORTFOLIO = {
       "quote": "\"Remember to salt in layers\"",
       "quoteBy": "- Chef Neil Syham",
       "intro": "",
-      "heroBg": "media/salt-on-the-plains-of-salar-de-uyuni--bolivia--984096964-5c61dd4546e0fb00017dd6cd.jpg",
+      "heroBg": "media/salt.jpg",
       "sticker": "",
       "headings": {
         "reflection": "(The Spatchcock Chicken Unit) - Time builds flavor"
