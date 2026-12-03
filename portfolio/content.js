@@ -20,7 +20,7 @@ window.PORTFOLIO = {
   },
   "site": {
     "cookName": "George Zheng",
-    "subtitle": "Culinary Arts II student, aspiring to be a mentor & leader in the kitchen."
+    "subtitle": "Francis Lewis High School - Culinary Arts II student, aspiring to be a mentor & leader in the kitchen."
   },
   "about": {
     "photo": "media/IMG_4916.JPG",
@@ -29,9 +29,9 @@ window.PORTFOLIO = {
     "tagline": "Proactive & Patient ",
     "quote": "If you fail to plan, then you plan to fail",
     "quoteBy": "- Benjamin Franklin",
-    "bio": "I started loving food during quarantine, that was when I relied on my parents &amp; siblings the most to make meals. In my house kitchen, I slowly turned into dishwasher to my sisters sous chef, and now: an independent home cook. Cooking became a passion rather than a chore. Now I continue my journey by exploring grocery stores, watching chefs on youtube, &amp; connecting with industry experts like my chef &amp; other food-lovers.\n<br>",
-    "hobbies": "I love playing basketball &amp; badminton. I'm getting into reading more books and improving literacy.",
-    "goals": "At the end of the tunnel, I see myself cooking dishes in bulk and curating recipes like Chef Neil, commanding &amp; conquering every room I enter like Chef Fab &amp; Chef Tapia: and making the people I love food that I am proud of. I wish that one day I will get to a level in the industry &amp; still be able to care for myself &amp; my future, with no regrets. Lastly, I hope the food I make will change ones life, stir creativity, or inspire one to be a chef one day like that one day during quarantine when my siblings produced food for me.\t\t",
+    "bio": "I started loving food during quarantine, that was when I relied on my parents and siblings the most to make meals. In my house kitchen, I slowly turned into dishwasher to my sisters sous chef, and now: an independent home cook. Cooking became a passion rather than a chore. Now I continue my journey by exploring grocery stores, watching chefs on Youtube and connecting with industry experts like my chef &amp; other food-lovers.\n<br>",
+    "hobbies": "I love playing basketball and badminton. I'm getting into reading more books and improving my literacy.",
+    "goals": "At the end of the tunnel, I see myself cooking dishes in bulk and curating recipes like Chef Neil, commanding and conquering every room I enter like Chef Fab and Chef Tapia: and making the people I love food that I am proud of. I wish that one day I will get to a level in the industry ad still be able to care for myself and my future, with no regrets. Lastly, I hope the food I make will change ones life, stir creativity, or inspire one to be a chef one day like that one day during quarantine when my siblings produced food for me.\t\t",
     "certifications": "NYC Food Handler Certification",
     "contact": "",
     "headings": {
@@ -41,16 +41,16 @@ window.PORTFOLIO = {
       {
         "sec": "hero",
         "hidden": false,
-        "bg": "auto",
+        "bg": "image",
         "color": "#f4d35e",
         "bgImage": ""
       },
       {
         "sec": "quote",
         "hidden": false,
-        "bg": "auto",
+        "bg": "image",
         "color": "#f4d35e",
-        "bgImage": ""
+        "bgImage": "media/d7yhpx3-f699507e-31d4-4b8b-9851-bb1b42eefe06.gif"
       },
       {
         "sec": "cards",
@@ -84,35 +84,7 @@ window.PORTFOLIO = {
         "bg": "auto",
         "color": "#f4d35e",
         "bgImage": "",
-        "heading": "Test scores",
-        "text": "",
-        "media": "",
-        "media2": "",
-        "caption": "",
-        "by": "",
-        "flip": false,
-        "size": "medium",
-        "split": "half",
-        "count": 2,
-        "url": "",
-        "ratio": "wide",
-        "slides": [],
-        "cols": [],
-        "items": [
-          {
-            "title": "PSAT",
-            "text": "1300",
-            "media": "",
-            "link": ""
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "bg": "auto",
-        "color": "#f4d35e",
-        "bgImage": "",
-        "heading": "Projects & assignments",
+        "heading": "Academic Log ",
         "text": "",
         "media": "",
         "media2": "",
@@ -130,6 +102,18 @@ window.PORTFOLIO = {
           {
             "title": "Food Truck Wars",
             "text": "1st Place Winner",
+            "media": "media/IMG_0007.jpg",
+            "link": ""
+          },
+          {
+            "title": "CCAP ",
+            "text": "Submitted 11/2/2026",
+            "media": "",
+            "link": ""
+          },
+          {
+            "title": "PSAT",
+            "text": "1300",
             "media": "",
             "link": ""
           }
@@ -140,8 +124,8 @@ window.PORTFOLIO = {
         "bg": "auto",
         "color": "#f4d35e",
         "bgImage": "",
-        "heading": "Achievements & awards",
-        "text": "",
+        "heading": "Event Log & Trips",
+        "text": "Skill Development and Chef Demos from Culinary Year 1 and 2",
         "media": "",
         "media2": "",
         "caption": "",
@@ -156,13 +140,31 @@ window.PORTFOLIO = {
         "cols": [],
         "items": [
           {
-            "title": "Recipient of Culinary Excellence Pin",
-            "text": "",
+            "title": "Hibiscus Island - Spring Popup",
+            "text": "March 2025",
             "media": "",
             "link": ""
           },
           {
-            "title": "Recipient of Sous Chef Pin",
+            "title": "Chinese Tacos Popup ",
+            "text": "Located in Utopia Cafe - made over $500 in sales",
+            "media": "",
+            "link": ""
+          },
+          {
+            "title": "ACME Smoked Fish Facility",
+            "text": "Learned the fish curing process.",
+            "media": "",
+            "link": ""
+          },
+          {
+            "title": "La Studio Tropical",
+            "text": "",
+            "media": "media/55c7c016-c7c7-4176-b710-0341ce9352c0.png",
+            "link": ""
+          },
+          {
+            "title": "",
             "text": "",
             "media": "",
             "link": ""
@@ -208,18 +210,18 @@ window.PORTFOLIO = {
       "recipes": [
         {
           "title": "Wet-Brined Shredded Beef & Peppers with Rice",
-          "description": "24 hours wet brine builds flavor &amp; tenderizes meat. The recipe works well with any tough slice of meat. ",
+          "description": "24 hours wet brine builds flavor and tenderizes meat. The recipe works well with any tough slice of meat. ",
           "heroPhoto": "media/IMG_4429.png",
           "heroAlt": "",
           "heroCaption": "Stir Fried Shredded Beef & Peppers and Rice 牛角椒炒牛肉丝盖饭 (niú jiǎo jiāo chǎo niú ròu sī gài fàn) ",
-          "trust": "This dish only takes 60 seconds to cook and I serve my family this dish everyday. It is gone in the fridge after 2 days. Remember that time builds flavor and it is important to use minimal salt because the soy sauce is marinating the meat already.",
-          "hook": "",
-          "whyMade": "I made this dish because I wanted to share a dish I was confident and simple enough to start off with. Fortunately, I had all these ingredients in my fridge so there was accessibility as a part of my reason for making the dish.",
+          "trust": "This dish only takes 60 seconds to cook and I serve my family this dish everyday. It is gone in the fridge after 2 days. I learned that time builds flavor and it is important to use minimal salt because the soy sauce is marinating the meat already. ",
+          "hook": "Classic food court special. This dish is gone in the fridge after 2 days. A dish that was inspired by my Fuzhounese heritage.",
+          "whyMade": "I made this dish because I wanted to share a dish I was confident and simple enough to start off with. Fortunately, I had all these ingredients in my fridge so accessibility was a part of my reason for making the dish.",
           "headings": {},
           "keyIngredients": [
             {
               "item": "Garlic",
-              "why": "Adds color. Is essential in chinese dishes",
+              "why": "Adds color. Is essential in Chinese dishes",
               "source": "N",
               "swap": "Garlic Powder "
             },
@@ -234,30 +236,6 @@ window.PORTFOLIO = {
               "why": "Tenderizing agent, helps loosen fibers of the meat",
               "source": "N",
               "swap": "Onions "
-            },
-            {
-              "item": "",
-              "why": "",
-              "source": "",
-              "swap": ""
-            },
-            {
-              "item": "",
-              "why": "",
-              "source": "",
-              "swap": ""
-            },
-            {
-              "item": "",
-              "why": "",
-              "source": "",
-              "swap": ""
-            },
-            {
-              "item": "",
-              "why": "",
-              "source": "",
-              "swap": ""
             }
           ],
           "process": [
@@ -467,7 +445,7 @@ window.PORTFOLIO = {
           "mistakes": "Excessive amount of oyster sauce caused the meat to have only one flavor\n\nFlipping meat to early prevents mallard reaction.\n\n<br>",
           "scaling": "To make for a large group just make sure there is 2:1 ratio of soy sauce to oyster sauce.",
           "pairings": "Citrus Juice or Coconut Milk pairs well.",
-          "closing": "This recipe is a shout out to my aunt who came from China &amp; shared the recipe to my family. This is a classic chinese dish that is enjoyed by me and my family at food courts, so we were motivated to replicate it. ",
+          "closing": "This recipe is a shout out to my aunt who came from China and shared the recipe to my family. This is a classic chinese dish that is enjoyed by me and my family at food courts, so we were motivated to replicate it. ",
           "layout": [
             {
               "sec": "intro",
@@ -555,7 +533,7 @@ window.PORTFOLIO = {
           "heroAlt": "",
           "heroCaption": "Grilled Skewers",
           "trust": "I've messed up kebabs before and made ground beef instead. But I came back and revisited skewers, using different flavors and food I've tasted before. I present to you, grilled mushroom skewers marinated in peanut-hoison sauce with a drizzle of spicy doubanjiang sauce.",
-          "hook": "The star of this dish is the sauce, it coats the skewers and allows the spicy sauce to stick on. The grill caramelizes the sauce and",
+          "hook": "The star of this dish is the sauce, it coats the skewers and allows the spicy sauce to stick on. Try it once and you'll make it forever.",
           "whyMade": "These ingredients were all stored in my home fridge and I thought they would work well in either a stir-fry or skewers. Because all the ingredients were vegetables and I usually am more comfortable with working with proteins, it was a challenge to come up with this recipe. In the end, it worked and I'm glad I could share this with my father who is vegan.",
           "headings": {},
           "keyIngredients": [
